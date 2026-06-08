@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BPB Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>📊 BPB Total Usage</h2>
+<div id="total"></div>
+
+<canvas id="chart" width="400"></canvas>
+
+<script>
+async function loadData() {
+  const res = await fetch("/api");
+  const data = await res.json();
+
+  let total = 0;
+  let labels = [];
+  let values = [];
+
+  data.forEach(item => {
+    labels.push(item.day);
+    values.push(item.usage);
+    total += item.usage;
+  });
+
+  document.getElementById("total").innerHTML =
+    "Total: " + total + " MB";
+
+  new Chart(document.getElementById("chart"), {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Usage (MB)",
+        data: values
+      }]
+    }
+  });
+}
+
+loadData();
+</script>
+
+</body>
+</html>
